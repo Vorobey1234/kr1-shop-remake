@@ -24,6 +24,19 @@
 Изображения товаров: официальные пресс-материалы NVIDIA, AMD, Intel, Kingston, ADATA, Samsung, MSI, be quiet!, DeepCool, Lian Li (образовательное использование), плюс бесплатные снимки [Pexels](https://www.pexels.com) (лицензия Pexels) для раздела сборок.
 
 
+## Корзина и калькулятор на Go
+
+Корзина и калькулятор заказа работают через модуль на Go, собранный в WebAssembly
+и запускаемый прямо в браузере (поэтому сайт по-прежнему работает на GitHub Pages).
+
+- `go/cart/logic.go` — вся логика: промокоды, скидка, сумма, добавление и изменение количества;
+- `go/cart/main.go` — связь с браузером: объект `window.goCart` и хранение корзины в localStorage;
+- `go/cart/logic_test.go` — тесты (`cd go && go test ./cart/`);
+- `wasm/cart.wasm` — собранный модуль, `wasm/wasm_exec.js` — среда запуска Go;
+- `js/main.js` загружает модуль и только вызывает его функции.
+
+Пересборка: `cd go && GOOS=js GOARCH=wasm go build -ldflags="-s -w" -o ../wasm/cart.wasm ./cart`
+
 ## Ссылки
 
 - Сайт (ветка main): https://vorobey1234.github.io/kr1-html-css-shop-remake/

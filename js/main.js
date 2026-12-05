@@ -1372,23 +1372,11 @@ function orderStage(order) {
 const CART_KEY = 'zm_cart';
 const PROMO_KEY = 'zm_promo';
 
-// Промокоды: процент скидки и минимальная сумма заказа
-const PROMO_CODES = {
-  RELIC10: { percent: 10, minTotal: 0 },
-  ELDEN5: { percent: 5, minTotal: 0 },
-  VAULT15: { percent: 15, minTotal: 150000 }
-};
+// Расчёты корзины и калькулятора выполняет модуль на Go (go/cart),
+// собранный в WebAssembly: wasm/cart.wasm. Здесь только вызовы к нему.
+const goReady = () => Boolean(window.goCart);
 
-function readCart() {
-  try {
-    const items = JSON.parse(localStorage.getItem(CART_KEY));
-    return Array.isArray(items) ? items : [];
-  } catch (e) { return []; }
-}
-
-function saveCart(items) {
-  localStorage.setItem(CART_KEY, JSON.stringify(items));
-}
+const EMPTY_TOTALS = { entries: [], subtotal: 0, saved: 0, total: 0, promo: '', rule: null, promoActive: false };
 
 function readPromo() { return localStorage.getItem(PROMO_KEY) || ''; }
 
@@ -1397,54 +1385,56 @@ function savePromo(code) {
   else localStorage.removeItem(PROMO_KEY);
 }
 
-// Скидка: процент ограничен 0..100, сумма скидки округляется до рубля
-function calculateDiscount(price, percent) {
-  const base = Math.max(Number(price) || 0, 0);
-  const safePercent = Math.min(Math.max(Number(percent) || 0, 0), 100);
-  const saved = Math.round(base * safePercent / 100);
-  return { percent: safePercent, saved, final: base - saved };
-}
+const promoRule = (code) => (goReady() ? window.goCart.promoRule(code) : null);
 
-function cartEntries() {
-  return readCart()
-    .map((item) => ({ productId: Number(item.productId), qty: Math.max(1, Number(item.qty) || 1) }))
-    .filter((item) => PRODUCTS.some((product) => product.id === item.productId));
+function calculateDiscount(price, percent) {
+  return window.goCart.discount(Number(price) || 0, Number(percent) || 0);
 }
 
 function cartTotals() {
-  const entries = cartEntries();
-  const subtotal = entries.reduce((sum, item) => sum + getProduct(item.productId).price * item.qty, 0);
-  const promo = readPromo();
-  const rule = PROMO_CODES[promo];
-  const promoActive = Boolean(rule) && subtotal > 0 && subtotal >= rule.minTotal;
-  const discounted = promoActive ? calculateDiscount(subtotal, rule.percent) : { saved: 0, final: subtotal };
-  return { entries, subtotal, saved: discounted.saved, total: discounted.final, promo, rule, promoActive };
+  return goReady() ? window.goCart.totals() : EMPTY_TOTALS;
 }
 
+function cartEntries() { return cartTotals().entries; }
+
 function addToCart(productId) {
-  const items = cartEntries();
-  const existing = items.find((item) => item.productId === Number(productId));
-  if (existing) existing.qty += 1;
-  else items.push({ productId: Number(productId), qty: 1 });
-  saveCart(items);
+  if (!goReady()) return;
+  window.goCart.add(Number(productId));
   renderCart();
 }
 
 function setCartQty(productId, qty) {
-  const items = cartEntries()
-    .map((item) => (item.productId === Number(productId) ? { productId: item.productId, qty } : item))
-    .filter((item) => item.qty > 0);
-  saveCart(items);
+  if (!goReady()) return;
+  window.goCart.setQty(Number(productId), Number(qty));
   renderCart();
 }
 
 function clearCart() {
-  saveCart([]);
-  savePromo('');
+  if (goReady()) window.goCart.clear();
   const message = document.getElementById('promo-message');
   if (message) message.textContent = '';
   renderCart();
 }
+
+// Загрузка Go-модуля: после запуска передаём ему цены и перерисовываем корзину
+window.addEventListener('gocart-ready', () => {
+  const prices = {};
+  PRODUCTS.forEach((product) => { prices[product.id] = product.price; });
+  window.goCart.setPrices(prices);
+  renderCart();
+});
+(function loadGoCart() {
+  const base = document.currentScript ? document.currentScript.src.replace(/js\/main\.js.*$/, '') : '';
+  const runtime = document.createElement('script');
+  runtime.src = base + 'wasm/wasm_exec.js';
+  runtime.onload = () => {
+    const go = new Go();
+    WebAssembly.instantiateStreaming(fetch(base + 'wasm/cart.wasm'), go.importObject)
+      .then(({ instance }) => go.run(instance))
+      .catch((error) => console.error('Go-модуль корзины не загрузился', error));
+  };
+  document.head.appendChild(runtime);
+})();
 
 const tf = (key, vars) => Object.keys(vars || {}).reduce(
   (text, name) => text.split('{' + name + '}').join(vars[name]), t(key));
@@ -1574,7 +1564,7 @@ if (promoForm) {
       message.textContent = t('calc.promoEmpty');
       return;
     }
-    const rule = PROMO_CODES[code];
+    const rule = promoRule(code);
     if (!rule) {
       message.textContent = t('calc.promoUnknown');
       return;
