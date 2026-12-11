@@ -1,0 +1,13 @@
+{
+  "name": "kr1-shop-remake",
+  "version": "1.0.0",
+  "description": "ЖЕЛЕЗО.МАРКЕТ: версия сайта на Express.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
