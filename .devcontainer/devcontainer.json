@@ -1,0 +1,9 @@
+{
+  "name": "kr1-shop-remake (Express)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22",
+  "postCreateCommand": "npm install",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "ЖЕЛЕЗО.МАРКЕТ", "onAutoForward": "openBrowser" }
+  }
+}
