@@ -1,0 +1,10 @@
+# Деплой express-версии на Render (бесплатный тариф).
+# Кнопка «Deploy to Render» в README запускает сайт по этому файлу.
+services:
+  - type: web
+    name: kr1-shop-remake-express
+    runtime: node
+    plan: free
+    branch: express
+    buildCommand: npm install
+    startCommand: npm start

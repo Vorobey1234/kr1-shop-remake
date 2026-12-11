@@ -40,12 +40,20 @@
 ## Ссылки
 
 - Сайт (ветка main): https://vorobey1234.github.io/kr1-html-css-shop-remake/
+- Сайт (ветка express): https://kr1-shop-remake-express.onrender.com — живой сервер Express. Если по ссылке «приложение спит» — разбудите её открытием страницы: бесплатный тариф Render засыпает через 15 минут без посетителей.
 - Сайт ветки 13-14: https://vorobey1234.github.io/kr1-html-css-shop-remake-13-14/
 - Lighthouse-отчёт по доступности: [lighthouse/a11y-index.html](public/lighthouse/a11y-index.html) — аудит Google Lighthouse: контраст текста, alt изображений, ARIA, порядок заголовков, формы
 
 ## Версия на Express.js (ветка express)
 
 Ссылка на ветку: https://github.com/Vorobey1234/kr1-shop-remake/tree/express
+
+GitHub Pages не запускает Node.js, поэтому express-версия публикуется на Render:
+
+[![Deploy to Render](https://render.com/images/deploy-button.svg)](https://render.com/deploy?repo=https://github.com/Vorobey1234/kr1-shop-remake)
+
+Один раз нажмите кнопку, войдите через GitHub — Render соберёт сайт из ветки `express`
+(конфиг в `render.yaml`) и выдаст постоянный адрес: https://kr1-shop-remake-express.onrender.com.
 
 Сайт работает как приложение Node.js на Express.js: `server.js` отдаёт страницы из `public/`
 и обслуживает JSON API. Модуль корзины на Go (go/cart + wasm/cart.wasm) не менялся —
