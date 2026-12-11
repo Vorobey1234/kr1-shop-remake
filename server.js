@@ -38,6 +38,7 @@ app.get('/api/products', (req, res) => {
 });
 
 // Данные товара с сервера (перенос из массива PRODUCTS в js/main.js).
+// Функция: сервер возвращает и счётчик просмотров этого товара.
 app.get('/api/products/:id', (req, res) => {
   const product = findProduct(req.params.id);
   if (!product) {
@@ -45,7 +46,7 @@ app.get('/api/products/:id', (req, res) => {
     return;
   }
   view(product.id);
-  res.json(product);
+  res.json(Object.assign({}, product, { views: views.get(product.id) || 0 }));
 });
 
 // Фильтры, поиск и сортировка каталога (перенос из applyCatalogView в js/main.js).
@@ -94,6 +95,8 @@ app.get('/api/catalog', (req, res) => {
     case 'priceAsc': list = list.slice().sort((a, b) => a.price - b.price); break;
     case 'priceDesc': list = list.slice().sort((a, b) => b.price - a.price); break;
     case 'rating': list = list.slice().sort((a, b) => b.rating - a.rating); break;
+    // Функция: сортировка по реальным просмотрам на сервере.
+    case 'views': list = list.slice().sort((a, b) => (views.get(b.id) || 0) - (views.get(a.id) || 0)); break;
     default: list = list.slice().sort((a, b) => rank(a) - rank(b));
   }
 

@@ -408,7 +408,12 @@ Object.assign(I18N.ru, {
   'catalog.emptyText': 'Под выбранные фильтры не попал ни один товар. Сбросьте фильтры или оставьте заявку — найдём нужную деталь под заказ.',
   'catalog.emptyButton': 'Оставить заявку',
   'product.votesLabel': 'оценок',
-  'reviews.selectRating': 'Выберите оценку'
+  'reviews.selectRating': 'Выберите оценку',
+  'product.viewsLabel': 'просмотров',
+  'serverReviews.title': 'Новые отзывы с сайта',
+  'serverReviews.note': 'Отзывы, отправленные через форму ниже, — сохраняются на сервере и появляются здесь сразу.',
+  'serverReviews.empty': 'Отзывов пока нет — станьте первым.',
+  'filters.sortViews': 'По просмотрам'
 });
 Object.assign(I18N.en, {
   'dialog.namePlaceholder': 'Enter your name',
@@ -418,7 +423,12 @@ Object.assign(I18N.en, {
   'catalog.emptyText': 'No products match the selected filters. Reset the filters or leave a request — we will find the part you need.',
   'catalog.emptyButton': 'Leave a request',
   'product.votesLabel': 'ratings',
-  'reviews.selectRating': 'Choose a rating'
+  'reviews.selectRating': 'Choose a rating',
+  'product.viewsLabel': 'views',
+  'serverReviews.title': 'Latest reviews from the site',
+  'serverReviews.note': 'Reviews sent through the form below are stored on the server and appear here instantly.',
+  'serverReviews.empty': 'No reviews yet — be the first.',
+  'filters.sortViews': 'Most viewed'
 });
 
 Object.assign(I18N.ru, {
@@ -1030,7 +1040,48 @@ function renderProductPageFromServer(requestedId) {
       productPage.dataset.category = product.category;
       renderProductPage(product);
       rememberViewed(product.id);
+      // Функция: счётчик просмотров товара считает сервер
+      const viewsElement = document.getElementById('product-views');
+      if (viewsElement) viewsElement.textContent = String(product.views || 0);
     });
+}
+
+// ===================== Отзывы с сервера (функция) =====================
+
+// Функция: живой блок отзывов на «О нас» — рисует то, что хранится
+// на сервере (GET /api/reviews), и обновляется сразу после отправки формы.
+function renderServerReviews() {
+  const grid = document.getElementById('server-reviews-grid');
+  const emptyMessage = document.getElementById('server-reviews-empty');
+  if (!grid) return;
+
+  fetch('/api/reviews')
+    .then((response) => response.json())
+    .then((reviews) => {
+      emptyMessage.hidden = reviews.length > 0;
+      grid.innerHTML = reviews.slice(0, 6).map((review) => {
+        const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+        const date = new Date(review.createdAt).toLocaleDateString(isEn() ? 'en-GB' : 'ru-RU');
+        return '<article class="review-card">' +
+          '<div class="review-card__head">' +
+          '<div class="review-card__author">' +
+          '<span class="review-card__avatar">' + escapeHtml(String(review.name || '?').charAt(0).toUpperCase()) + '</span>' +
+          '<div><p class="review-card__name">' + escapeHtml(review.name) + '</p>' +
+          '<p class="review-card__product">' + date + '</p></div>' +
+          '</div>' +
+          '<p class="rating"><span aria-hidden="true">' + stars + '</span>' +
+          '<span class="visually-hidden">' + review.rating + ' / 5</span></p>' +
+          '</div>' +
+          '<p class="review-card__text">' + escapeHtml(review.text) + '</p>' +
+          '</article>';
+      }).join('');
+    });
+}
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 // ===================== Диалог заказа =====================
@@ -1599,6 +1650,7 @@ document.querySelectorAll('form[data-validate]').forEach((form) => {
             return;
           }
           form.reset();
+          renderServerReviews();
           if (successMessage) {
             successMessage.hidden = false;
             successMessage.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -1861,6 +1913,9 @@ function afterProductsLoaded() {
   renderAccount();
   syncFavoritesUi();
 }
+
+// Блок живых отзывов на «О нас» грузим сразу
+renderServerReviews();
 
 fetch('/api/products')
   .then((response) => response.json())
