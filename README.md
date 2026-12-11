@@ -45,6 +45,8 @@
 
 ## Версия на Express.js (ветка express)
 
+Ссылка на ветку: https://github.com/Vorobey1234/kr1-shop-remake/tree/express
+
 Сайт работает как приложение Node.js на Express.js: `server.js` отдаёт страницы из `public/`
 и обслуживает JSON API. Модуль корзины на Go (go/cart + wasm/cart.wasm) не менялся —
 он по-прежнему работает в браузере, но получает цены товаров с сервера.
