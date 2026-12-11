@@ -109,188 +109,9 @@ const IMAGES = {
 };
 
 
-const PRODUCTS = [
-  {
-    id: 1, category: 'cpu', brand: 'AMD', rating: 4.9, votes: 163,
-    image: 'images/products/p1_9600x.jpg',
-    name: 'Процессор AMD Ryzen 5 9600X', nameEn: 'AMD Ryzen 5 9600X Processor',
-    price: 17990, badge: 'popular',
-    specs: { 'Сокет': 'AM5', 'Ядра / потоки': '6 / 12', 'Частота': 'до 5.4 ГГц', 'TDP': '65 Вт' },
-    short: 'Народный процессор Zen 5: 6 ядер, высокие частоты и холодный характер для любой стартовой сборки.',
-    shortEn: 'The people\'s Zen 5 CPU: 6 cores, high clocks and a cool temperament for any starter build.'
-  },
-  {
-    id: 2, category: 'cpu', brand: 'Intel', rating: 4.7, votes: 95,
-    image: 'images/products/p2_245k.jpg',
-    name: 'Процессор Intel Core Ultra 5 245K', nameEn: 'Intel Core Ultra 5 245K Processor',
-    price: 19990, badge: 'fast',
-    specs: { 'Сокет': 'LGA 1851', 'Ядра / потоки': '14 / 14 (6P + 8E)', 'Частота': 'до 5.2 ГГц', 'TDP': '125 Вт' },
-    short: 'Arrow Lake для игр и работы: 14 ядер, поддержка DDR5-6400 и быстрой памяти без разгона.',
-    shortEn: 'Arrow Lake for work and play: 14 cores, DDR5-6400 and fast memory out of the box.'
-  },
-  {
-    id: 3, category: 'cpu', brand: 'AMD', rating: 5.0, votes: 212,
-    image: 'images/products/p3_9800x3d.jpg',
-    name: 'Процессор AMD Ryzen 7 9800X3D', nameEn: 'AMD Ryzen 7 9800X3D Processor',
-    price: 44990, badge: 'popular',
-    specs: { 'Сокет': 'AM5', 'Ядра / потоки': '8 / 16', 'Частота': 'до 5.2 ГГц', 'TDP': '120 Вт', 'Кэш 3D V-Cache': '96 МБ' },
-    short: 'Лучший игровой процессор поколения: 3D V-Cache под кристаллом — максимум FPS в любом сценарии.',
-    shortEn: 'The best gaming CPU of the generation: stacked 3D V-Cache means maximum FPS in every scenario.'
-  },
-  {
-    id: 4, category: 'gpu', brand: 'NVIDIA', rating: 4.9, votes: 183,
-    image: 'images/products/p4_5060.jpg',
-    name: 'Видеокарта NVIDIA RTX 5060 8 ГБ GDDR7', nameEn: 'NVIDIA RTX 5060 8 GB GDDR7 Graphics Card',
-    price: 34990, badge: 'popular',
-    specs: { 'Архитектура': 'Blackwell', 'Видеопамять': '8 ГБ GDDR7', 'DLSS': '4, генерация кадров', 'Рекомендуемый БП': '550 Вт' },
-    short: 'Базовая карта поколения Blackwell: DLSS 4 и трассировка лучей в Full HD без компромиссов.',
-    shortEn: 'The base Blackwell card: DLSS 4 and ray tracing in Full HD with no compromises.'
-  },
-  {
-    id: 5, category: 'gpu', brand: 'NVIDIA', rating: 4.9, votes: 129,
-    image: 'images/products/p5_5070.png',
-    name: 'Видеокарта NVIDIA RTX 5070 12 ГБ GDDR7', nameEn: 'NVIDIA RTX 5070 12 GB GDDR7 Graphics Card',
-    price: 104990, badge: null,
-    specs: { 'Архитектура': 'Blackwell', 'Видеопамять': '12 ГБ GDDR7', 'Шина': '192 бит', 'Рекомендуемый БП': '650 Вт' },
-    short: 'Уверенный QHD-гейминг с запасом: DLSS 4 с генерацией кадров в тяжёлых новинках.',
-    shortEn: 'Confident QHD gaming with headroom: DLSS 4 frame generation in the heaviest releases.'
-  },
-  {
-    id: 6, category: 'gpu', brand: 'NVIDIA', rating: 4.9, votes: 76,
-    image: 'images/products/p6_5080.png',
-    name: 'Видеокарта NVIDIA RTX 5080 16 ГБ GDDR7', nameEn: 'NVIDIA RTX 5080 16 GB GDDR7 Graphics Card',
-    price: 139990, badge: 'fast',
-    specs: { 'Архитектура': 'Blackwell', 'Видеопамять': '16 ГБ GDDR7', 'Шина': '256 бит', 'Рекомендуемый БП': '850 Вт' },
-    short: 'Сильнейшая карта под QHD и 4K: 16 ГБ GDDR7 и запас производительности на годы вперёд.',
-    shortEn: 'A powerhouse for QHD and 4K: 16 GB GDDR7 and performance headroom for years.'
-  },
-  {
-    id: 7, category: 'gpu', brand: 'AMD', rating: 4.8, votes: 141,
-    image: 'images/products/p7_9070xt.jpg',
-    name: 'Видеокарта AMD Radeon RX 9070 XT 16 ГБ', nameEn: 'AMD Radeon RX 9070 XT 16 GB Graphics Card',
-    price: 99990, badge: 'fast',
-    specs: { 'Архитектура': 'RDNA 4', 'Видеопамять': '16 ГБ GDDR6', 'FSR': '4, с апскейлом ML', 'Рекомендуемый БП': '750 Вт' },
-    short: 'Главный конкурент в QHD: 16 ГБ памяти, аппаратная трассировка и честная цена за кадр.',
-    shortEn: 'The main QHD contender: 16 GB of VRAM, hardware ray tracing and honest price per frame.'
-  },
-  {
-    id: 8, category: 'ram', brand: 'Kingston', rating: 4.8, votes: 117,
-    image: 'images/products/p8_fury.jpg',
-    name: 'Память Kingston FURY Beast 32 ГБ DDR5-6000', nameEn: 'Kingston FURY Beast 32 GB DDR5-6000 Memory Kit',
-    price: 12990, badge: 'popular',
-    specs: { 'Объём': '32 ГБ (2 x 16 ГБ)', 'Тип': 'DDR5', 'Частота': '6000 МГц', 'Профили': 'AMD EXPO / Intel XMP 3.0' },
-    short: 'Золотой стандарт для AM5: 6000 МГц с низкими таймингами для Ryzen 9000.',
-    shortEn: 'The gold standard for AM5: 6000 MHz with tight timings for Ryzen 9000.'
-  },
-  {
-    id: 9, category: 'ram', brand: 'ADATA', rating: 4.9, votes: 54,
-    image: 'images/products/p9_lancer.jpg',
-    name: 'Память ADATA XPG Lancer 16 ГБ DDR5-6000', nameEn: 'ADATA XPG Lancer 16 GB DDR5-6000 Memory Kit',
-    price: 6490, badge: null,
-    specs: { 'Объём': '16 ГБ (2 x 8 ГБ)', 'Тип': 'DDR5', 'Частота': '6000 МГц', 'Профили': 'AMD EXPO' },
-    short: 'Компактный комплект DDR5-6000 для стартовой сборки — быстрый запуск игр и программ.',
-    shortEn: 'A compact DDR5-6000 kit for a starter build — fast loading of games and apps.'
-  },
-  {
-    id: 10, category: 'storage', brand: 'Samsung', rating: 4.9, votes: 205,
-    image: 'images/products/p10_9100pro.jpg',
-    name: 'SSD Samsung 9100 PRO 1 ТБ PCIe 5.0', nameEn: 'Samsung 9100 PRO 1 TB PCIe 5.0 SSD',
-    price: 27990, badge: 'fast',
-    specs: { 'Интерфейс': 'PCIe 5.0 x4', 'Объём': '1 ТБ', 'Чтение / запись': '14 800 / 13 400 МБ/с', 'Ресурс': '600 ТБ' },
-    short: 'Флагманский Gen5-накопитель: 14,8 ГБ/с на чтение — мгновенная загрузка системы и игр.',
-    shortEn: 'A flagship Gen5 drive: 14.8 GB/s reads — instant boot and game loading.'
-  },
-  {
-    id: 11, category: 'storage', brand: 'Kingston', rating: 4.6, votes: 118,
-    image: 'images/products/p11_nv3.jpg',
-    name: 'SSD Kingston NV3 2 ТБ PCIe 4.0', nameEn: 'Kingston NV3 2 TB PCIe 4.0 SSD',
-    price: 9290, oldPrice: 10990, badge: 'discount',
-    specs: { 'Интерфейс': 'PCIe 4.0 x4', 'Объём': '2 ТБ', 'Чтение / запись': '6000 / 5000 МБ/с', 'Ресурс': '640 ТБ' },
-    short: 'Гигабайты под библиотеку игр и рабочих проектов по цене медиа-диапазона.',
-    shortEn: 'Gigabytes for a game library and work projects at a mid-range price.'
-  },
-  {
-    id: 12, category: 'motherboard', brand: 'MSI', rating: 4.8, votes: 93,
-    image: 'images/products/p12_b850.webp',
-    name: 'Материнская плата MSI B850 Gaming Plus WiFi', nameEn: 'MSI B850 Gaming Plus WiFi Motherboard',
-    price: 22690, badge: null,
-    specs: { 'Сокет': 'AM5', 'Память': '4 x DDR5', 'M.2': '3 слота, Gen5 для видеокарты', 'Сеть': 'Wi-Fi 7 + 2.5 Гбит/с' },
-    short: 'Основа AM5: PCIe 5.0, быстрая сеть и радиаторы на все M.2 без переплаты за топ-чипсет.',
-    shortEn: 'The AM5 foundation: PCIe 5.0, fast networking and heatsinks on every M.2 slot.'
-  },
-  {
-    id: 13, category: 'motherboard', brand: 'MSI', rating: 4.7, votes: 48,
-    image: 'images/products/p13_b860m.webp',
-    name: 'Материнская плата MSI PRO B860M-A WiFi', nameEn: 'MSI PRO B860M-A WiFi Motherboard',
-    price: 16990, badge: null,
-    specs: { 'Сокет': 'LGA 1851', 'Память': '4 x DDR5', 'M.2': '3 слота PCIe 4.0', 'Сеть': 'Wi-Fi + 2.5 Гбит/с' },
-    short: 'Рабочая лошадка для Core Ultra: запас слотов и стабильность для 14-ядерных процессоров.',
-    shortEn: 'A workhorse for Core Ultra: spare slots and stability for 14-core CPUs.'
-  },
-  {
-    id: 14, category: 'psu', brand: 'be quiet!', rating: 4.9, votes: 145,
-    image: 'images/products/p14_purepower.jpg',
-    name: 'Блок питания be quiet! Pure Power 12 M 850 Вт ATX 3.1', nameEn: 'be quiet! Pure Power 12 M 850 W ATX 3.1 PSU',
-    price: 11990, badge: 'popular',
-    specs: { 'Мощность': '850 Вт', 'Сертификат': '80 PLUS Gold', 'Кабели': 'полностью модульные', 'Гарантия': '5 лет' },
-    short: 'Немецкая тишина, ATX 3.1 и честные 850 Вт для любой сборки на RTX 50.',
-    shortEn: 'German silence, ATX 3.1 and honest 850 watts for any RTX 50 build.'
-  },
-  {
-    id: 15, category: 'psu', brand: 'DeepCool', rating: 4.8, votes: 69,
-    image: 'images/products/p15_pq850m.webp',
-    name: 'Блок питания DeepCool PQ850M 850 Вт ATX 3.1', nameEn: 'DeepCool PQ850M 850 W ATX 3.1 PSU',
-    price: 10990, badge: null,
-    specs: { 'Мощность': '850 Вт', 'Сертификат': '80 PLUS Gold', 'Кабели': 'модульные', 'Гарантия': '10 лет' },
-    short: 'Десять лет гарантии и коннектор 12V-2x6 для видеокарт поколения RTX 50.',
-    shortEn: 'Ten years of warranty and a 12V-2x6 connector for RTX 50 generation GPUs.'
-  },
-  {
-    id: 16, category: 'case', brand: 'DeepCool', rating: 4.8, votes: 152,
-    image: 'images/products/p16_ch510.jpg',
-    name: 'Корпус DeepCool CH510 Mesh', nameEn: 'DeepCool CH510 Mesh Case',
-    price: 7490, badge: 'fast',
-    specs: { 'Форм-фактор': 'Mid-Tower, E-ATX', 'Вентиляторы': 'в комплекте 1 x 140 мм', 'Панель': 'сетчатая передняя', 'Охлаждение СЖО': 'до 360 мм' },
-    short: 'Отличный продув: сетчатая лицевая панель и место под СЖО на 360 мм.',
-    shortEn: 'Great airflow: a mesh front panel and room for a 360 mm AIO.'
-  },
-  {
-    id: 17, category: 'case', brand: 'Lian Li', rating: 4.9, votes: 198,
-    image: 'images/products/p17_lancool.jpg',
-    name: 'Корпус Lian Li Lancool 216', nameEn: 'Lian Li Lancool 216 Case',
-    price: 10990, badge: 'popular',
-    specs: { 'Форм-фактор': 'Mid-Tower, E-ATX', 'Вентиляторы': '2 x 160 мм в комплекте', 'Панель': 'сетчатая + стекло', 'Охлаждение СЖО': 'до 360 мм' },
-    short: 'Эталонный воздушный продув и премиальные материалы за адекватные деньги.',
-    shortEn: 'Benchmark airflow and premium materials for reasonable money.'
-  },
-  {
-    id: 18, category: 'build', brand: 'ЖЕЛЕЗО.МАРКЕТ', rating: 4.9, votes: 26,
-    image: 'images/products/p18_start.jpg',
-    name: 'Сборка «Старт»', nameEn: '"Starter" PC Build',
-    price: 114990, badge: 'popular',
-    specs: { 'Процессор': 'Ryzen 5 9600X', 'Видеокарта': 'RTX 5060 8 ГБ', 'Память': '32 ГБ DDR5-6000', 'Накопитель': 'SSD 1 ТБ NVMe' },
-    short: 'Стартовая сборка поколения Blackwell: высокие настройки в Full HD в любых сетевых играх.',
-    shortEn: 'A starter Blackwell build: high settings in Full HD in any online game.'
-  },
-  {
-    id: 19, category: 'build', brand: 'ЖЕЛЕЗО.МАРКЕТ', rating: 4.8, votes: 12,
-    image: 'images/products/p19_optima.jpg',
-    name: 'Сборка «Оптима»', nameEn: '"Optima" PC Build',
-    price: 229990, oldPrice: 319990, badge: 'discount',
-    specs: { 'Процессор': 'Ryzen 7 9800X3D', 'Видеокарта': 'RTX 5070', 'Память': '32 ГБ DDR5-6000', 'Накопитель': 'Samsung 9100 Pro 1 ТБ' },
-    short: 'Игровой оптимум: 9800X3D плюс RTX 5070 — максимум FPS в QHD и запас на несколько лет.',
-    shortEn: 'The gaming sweet spot: 9800X3D plus RTX 5070 — maximum QHD FPS with years of headroom.'
-  },
-  {
-    id: 20, category: 'build', brand: 'ЖЕЛЕЗО.МАРКЕТ', rating: 5.0, votes: 8,
-    image: 'images/products/p20_extreme.jpg',
-    name: 'Сборка «Экстрим»', nameEn: '"Extreme" PC Build',
-    price: 389990, oldPrice: 409990, badge: 'discount',
-    specs: { 'Процессор': 'Ryzen 7 9800X3D', 'Видеокарта': 'RTX 5080', 'Память': '64 ГБ DDR5-6000', 'Накопитель': 'SSD 2 ТБ PCIe 5.0' },
-    short: 'Флагманская сборка для 4K-гейминга, стримов и монтажа без компромиссов.',
-    shortEn: 'A flagship build for 4K gaming, streaming and editing without compromises.'
-  }
-];
+// Данные товаров теперь загружаются с сервера (Express, data/products.js),
+// а не хранятся в этом файле: см. загрузку в конце файла (afterProductsLoaded).
+let PRODUCTS = [];
 
 // ===================== Язык =====================
 
@@ -1007,131 +828,76 @@ const catalogEmpty = document.getElementById('catalog-empty');
 const catalogSearch = document.getElementById('catalog-search');
 const catalogSort = document.getElementById('catalog-sort');
 const catalogGrid = document.getElementById('products-grid');
-const PRICE_FILTERS = {
-  any: () => true,
-  p1: (price) => price < 20000,
-  p2: (price) => price >= 20000 && price <= 100000,
-  p3: (price) => price > 100000
-};
+// Фильтры, поиск и сортировку каталога считает сервер: GET /api/catalog
+// (перенос из applyCatalogView в этом файле). Клиент только рисует результат.
+const catalogSearchTimer = { id: null };
 
-function applyCatalogView() {
+async function applyCatalogView() {
   if (!catalogGrid) return;
 
-  let list = catalogGrid.querySelectorAll('.product-card');
-  const prices = { };
-  PRODUCTS.forEach((p) => { prices[p.id] = p; });
-
-  const cards = Array.from(list);
-  cards.forEach((card) => {
-    card.classList.remove('product-card--hidden');
-    card.style.display = '';
-  });
-
-  // фильтрация
-  const categories = filtersForm
+  const checkedCategories = filtersForm
     ? Array.from(filtersForm.querySelectorAll('input[name="category"]:checked')).map((i) => i.value)
     : [];
   const priceInput = filtersForm ? filtersForm.querySelector('input[name="price"]:checked') : null;
-  const priceFn = PRICE_FILTERS[priceInput ? priceInput.value : 'any'];
-  const query = catalogState.search.trim().toLowerCase();
   const favInput = document.getElementById('filter-favorites');
   const favOnly = Boolean(favInput && favInput.checked);
   const favIds = readFavorites();
 
-  // Значения характеристик подключаем только если по названию, бренду и
-  // категории ничего не нашлось: иначе запрос «amd» находил память Kingston и
-  // ADATA из-за профиля AMD EXPO, а «AM5» продолжает находить сокет.
-  const searchHaystack = (product, withSpecs) => [
-    product.name,
-    product.nameEn,
-    product.brand,
-    CATEGORIES[product.category].ru,
-    CATEGORIES[product.category].en,
-    Object.keys(product.specs).join(' '),
-    withSpecs ? Object.values(product.specs).join(' ') : ''
-  ].join(' ').toLowerCase();
-  const searchWithSpecs = Boolean(query) &&
-    !PRODUCTS.some((product) => searchHaystack(product, false).includes(query));
+  const params = new URLSearchParams();
+  if (checkedCategories.length) params.set('category', checkedCategories.join(','));
+  if (priceInput) params.set('price', priceInput.value);
+  if (catalogState.search.trim()) params.set('q', catalogState.search.trim());
+  params.set('sort', catalogState.sort);
 
-  let visible = 0;
-  cards.forEach((card) => {
-    const product = prices[Number(card.dataset.productId)];
-    const categoryOk = categories.length === 0 || categories.includes(card.dataset.category);
-    const priceOk = priceFn(Number(card.dataset.price));
-    let searchOk = true;
-    if (query && product) {
-      searchOk = searchHaystack(product, searchWithSpecs).includes(query);
-    }
-    const favOk = !favOnly || favIds.includes(Number(card.dataset.productId));
-    const visibleNow = categoryOk && priceOk && searchOk && favOk;
-    card.classList.toggle('product-card--hidden', !visibleNow);
-    if (!visibleNow) card.style.display = 'none';
-    if (visibleNow) visible += 1;
-  });
+  const response = await fetch('/api/catalog?' + params.toString());
+  const data = await response.json();
 
-  // сортировка видимых
-  const visibleCards = cards.filter((c) => !c.classList.contains('product-card--hidden'));
-  visibleCards.sort((a, b) => {
-    const pa = prices[Number(a.dataset.productId)];
-    const pb = prices[Number(b.dataset.productId)];
-    const rank = (p) => (p.badge === 'popular' ? 0 : p.badge === 'fast' ? 1 : 2);
-    switch (catalogState.sort) {
-      case 'priceAsc': return pa.price - pb.price;
-      case 'priceDesc': return pb.price - pa.price;
-      case 'rating': return pb.rating - pa.rating;
-      default: return rank(pa) - rank(pb);
-    }
+  // фильтр «только избранное» остаётся в браузере: избранное живёт в localStorage
+  const list = favOnly ? data.products.filter((p) => favIds.includes(p.id)) : data.products;
+
+  renderCards(catalogGrid, list);
+  Array.from(catalogGrid.children).forEach((card, index) => {
+    if (list[index]) card.dataset.productId = list[index].id;
   });
-  visibleCards.forEach((card) => catalogGrid.appendChild(card));
+  observeRevealCards();
 
   if (filtersResult) {
-    filtersResult.innerHTML = t('result.prefix') + '<strong>' + visible + '</strong>' +
-      t('result.infix') + PRODUCTS.length;
+    filtersResult.innerHTML = t('result.prefix') + '<strong>' + list.length + '</strong>' +
+      t('result.infix') + data.total;
   }
   if (catalogEmpty) {
-    catalogEmpty.classList.toggle('catalog-empty--visible', visible === 0);
+    catalogEmpty.classList.toggle('catalog-empty--visible', list.length === 0);
   }
 }
 
-// каталог передаёт id товара карточкам для поиска/сортировки
-function decorateGrid() {
-  if (!catalogGrid) return;
-  Array.from(catalogGrid.children).forEach((card, index) => {
-    const product = PRODUCTS[index];
-    if (product) {
-      card.dataset.productId = product.id;
-      card.dataset.rating = product.rating;
-    }
-  });
-}
-
-if (catalogGrid) {
-  renderCards(catalogGrid, PRODUCTS);
-  decorateGrid();
-}
 
 // Популярные на главной
 const popularGrid = document.getElementById('popular-grid');
-if (popularGrid) {
-  renderCards(popularGrid, PRODUCTS.filter((p) => p.badge === 'popular' && p.category !== 'case').slice(0, 6));
+function renderPopularGrid() {
+  if (popularGrid) {
+    renderCards(popularGrid, PRODUCTS.filter((p) => p.badge === 'popular' && p.category !== 'case').slice(0, 6));
+  }
 }
 
 // Готовые сборки на главной
 const buildsGrid = document.getElementById('builds-grid');
-if (buildsGrid) {
-  renderCards(buildsGrid, PRODUCTS.filter((p) => p.category === 'build'));
+function renderBuildsGrid() {
+  if (buildsGrid) {
+    renderCards(buildsGrid, PRODUCTS.filter((p) => p.category === 'build'));
+  }
 }
 
 // Похожие товары на странице товара
 const similarGrid = document.getElementById('similar-grid');
-if (similarGrid) {
+function renderSimilarGrid() {
+  if (!similarGrid) return;
   const currentId = Number(new URLSearchParams(window.location.search).get('id'));
   const current = getProduct(currentId);
   const similar = PRODUCTS.filter((p) => p.category === current.category && p.id !== current.id);
-  renderCards(similarGrid, (similar.length ? similar : PRODUCTS.filter((p) => p.badge === 'popular')).slice(0, 3));
+  const source = similar.length ? similar : PRODUCTS.filter((p) => p.badge === 'popular');
+  renderCards(similarGrid, source.slice(0, 3));
   similarGrid.querySelectorAll('.product-card').forEach((card, index) => {
-    const p = (similar.length ? similar : PRODUCTS.filter((x) => x.badge === 'popular'))[index];
-    if (p) card.dataset.productId = p.id;
+    if (source[index]) card.dataset.productId = source[index].id;
   });
 }
 
@@ -1159,7 +925,8 @@ if (filtersForm && catalogGrid) {
 if (catalogSearch) {
   catalogSearch.addEventListener('input', () => {
     catalogState.search = catalogSearch.value;
-    applyCatalogView();
+    window.clearTimeout(catalogSearchTimer.id);
+    catalogSearchTimer.id = window.setTimeout(applyCatalogView, 200);
   });
 }
 if (catalogSort) {
@@ -1168,8 +935,6 @@ if (catalogSort) {
     applyCatalogView();
   });
 }
-
-applyCatalogView();
 
 // ===================== Страница товара =====================
 
@@ -1252,12 +1017,20 @@ function renderRecent(currentId) {
   renderCards(grid, items);
 }
 
-if (productPage) {
-  const requestedId = new URLSearchParams(window.location.search).get('id');
-  const product = getProduct(requestedId);
-  productPage.dataset.category = product.category;
-  renderProductPage(product);
-  rememberViewed(product.id);
+// Данные товара приходят с сервера: GET /api/products/:id
+// (заодно сервер считает просмотры для страницы /stats)
+function renderProductPageFromServer(requestedId) {
+  fetch('/api/products/' + encodeURIComponent(requestedId || ''))
+    .then((response) => (response.ok ? response.json() : null))
+    .then((product) => {
+      if (!product) {
+        location.href = '/';
+        return;
+      }
+      productPage.dataset.category = product.category;
+      renderProductPage(product);
+      rememberViewed(product.id);
+    });
 }
 
 // ===================== Диалог заказа =====================
@@ -1275,7 +1048,6 @@ function fillOrderSelect() {
     }
   }
 }
-fillOrderSelect();
 
 let orderMode = 'product';
 
@@ -1336,21 +1108,17 @@ if (orderDialog) {
   });
 }
 
-// ===================== Профиль и заказы (localStorage) =====================
+// ===================== Профиль (localStorage) и заказы (сервер) =====================
 
 const PROFILE_KEY = 'zm_profile';
-const ORDERS_KEY = 'zm_orders';
 
 function readProfile() {
   try { return JSON.parse(localStorage.getItem(PROFILE_KEY)); } catch (e) { return null; }
 }
 
+// Заказы теперь читаются с сервера: GET /api/orders (перенос из localStorage)
 function readOrders() {
-  try { return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch (e) { return []; }
-}
-
-function saveOrders(orders) {
-  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+  return fetch('/api/orders').then((response) => response.json());
 }
 
 const ORDER_STAGES = {
@@ -1360,7 +1128,7 @@ const ORDER_STAGES = {
 
 // Демо-отслеживание: статус растет со временем (минуты)
 function orderStage(order) {
-  const minutes = (Date.now() - order.created) / 60000;
+  const minutes = (Date.now() - (order.createdAt || order.created || 0)) / 60000;
   if (minutes < 1) return 0;
   if (minutes < 5) return 1;
   if (minutes < 15) return 2;
@@ -1462,6 +1230,7 @@ function renderCart() {
 
   list.innerHTML = totals.entries.map((item) => {
     const product = getProduct(item.productId);
+    if (!product) return '';
     return '<li class="calc__item">' +
       '<div class="calc__item-main">' +
       '<a class="calc__item-name" href="product.html?id=' + product.id + '">' + productName(product) + '</a>' +
@@ -1593,7 +1362,7 @@ if (cartClearButton) {
   cartClearButton.addEventListener('click', clearCart);
 }
 
-function renderAccount() {
+async function renderAccount() {
   const guestCard = document.getElementById('account-guest');
   const userCard = document.getElementById('account-user');
   if (!guestCard || !userCard) return;
@@ -1607,8 +1376,9 @@ function renderAccount() {
   document.getElementById('account-name').textContent = profile.name;
   document.getElementById('account-phone').textContent = profile.phone;
 
-  const orders = readOrders().filter((order) => order.phone === profile.phone)
-    .sort((a, b) => b.created - a.created);
+  const allOrders = await readOrders();
+  const orders = allOrders.filter((order) => order.phone === profile.phone)
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   const ordersList = document.getElementById('orders-list');
   const ordersEmpty = document.getElementById('orders-empty');
 
@@ -1626,7 +1396,7 @@ function renderAccount() {
         '<article class="order-card">' +
         '<div class="order-card__head">' +
         '<p class="order-card__num">' + order.num + '</p>' +
-        '<p class="order-card__date">' + new Date(order.created).toLocaleString(isEn() ? 'en-GB' : 'ru-RU') + '</p>' +
+        '<p class="order-card__date">' + new Date(order.createdAt || order.created).toLocaleString(isEn() ? 'en-GB' : 'ru-RU') + '</p>' +
         '</div>' +
         '<h3 class="order-card__title">' + (order.items ? order.productName : (product ? productName(product) : order.productName)) + '</h3>' +
         '<ol class="order-steps">' + steps + '</ol>' +
@@ -1655,7 +1425,7 @@ function renderAccount() {
       const price = amount === null ? '—' : amount.toLocaleString(en ? 'en-GB' : 'ru-RU') + ' ₽';
       const cells = [
         '<th scope="row" data-label="' + labels[0] + '">' + esc(order.num) + '</th>',
-        '<td data-label="' + labels[1] + '">' + new Date(order.created).toLocaleDateString(en ? 'en-GB' : 'ru-RU') + '</td>',
+        '<td data-label="' + labels[1] + '">' + new Date(order.createdAt || order.created).toLocaleDateString(en ? 'en-GB' : 'ru-RU') + '</td>',
         '<td data-label="' + labels[2] + '">' + esc(order.items ? order.productName : (product ? productName(product) : order.productName)) + '</td>',
         '<td data-label="' + labels[3] + '">' + esc(deliveryNames[order.delivery] || order.delivery || '—') + '</td>',
         '<td class="orders-table__num" data-label="' + labels[4] + '">' + price + '</td>',
@@ -1751,54 +1521,90 @@ document.querySelectorAll('form[data-validate]').forEach((form) => {
 
     if (errorMessage) errorMessage.hidden = true;
 
-    // Сохранение заказа из диалога
+    // Отправка заказа на сервер: POST /api/orders (перенос из localStorage)
     if (form.id === 'order-form') {
-      const orders = readOrders();
       const name = document.getElementById('order-name').value.trim();
       const phone = document.getElementById('order-phone').value.trim();
-      let orderProductId = Number(orderProductInput.value);
-      let orderTitle = orderProductInput.options[orderProductInput.selectedIndex].text;
-      let orderTotal = null;
-      let orderItems = null;
-      let orderPromo = null;
-
-      if (orderMode === 'cart') {
-        const cart = cartTotals();
-        if (!cart.entries.length) return;
-        orderItems = cart.entries.map((entry) => ({
-          productId: entry.productId,
-          qty: entry.qty,
-          name: productName(getProduct(entry.productId))
-        }));
-        orderProductId = orderItems[0].productId;
-        orderTitle = orderItems[0].name +
-          (orderItems.length > 1 ? ' ' + tf('calc.moreItems', { count: orderItems.length - 1 }) : '');
-        orderTotal = cart.total;
-        orderPromo = cart.promoActive ? cart.promo : null;
-      }
-
-      orders.push({
-        num: 'ZM-' + Date.now().toString(36).toUpperCase(),
-        productId: orderProductId,
-        productName: orderTitle,
-        items: orderItems,
-        total: orderTotal,
-        promo: orderPromo,
+      const payload = {
         name,
         phone,
         email: document.getElementById('order-email').value.trim(),
         delivery: document.getElementById('order-delivery').value,
-        comment: document.getElementById('order-comment').value,
-        created: Date.now()
-      });
-      saveOrders(orders);
-      localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, phone }));
+        comment: document.getElementById('order-comment').value
+      };
 
       if (orderMode === 'cart') {
-        orderMode = 'product';
-        setOrderMode('product');
-        clearCart();
+        const cart = cartTotals();
+        if (!cart.entries.length) return;
+        payload.items = cart.entries.map((entry) => ({
+          productId: entry.productId,
+          qty: entry.qty,
+          name: productName(getProduct(entry.productId))
+        }));
+        payload.productId = payload.items[0].productId;
+        payload.productName = payload.items[0].name +
+          (payload.items.length > 1 ? ' ' + tf('calc.moreItems', { count: payload.items.length - 1 }) : '');
+        payload.total = cart.total;
+        payload.promo = cart.promoActive ? cart.promo : null;
+      } else {
+        payload.productId = Number(orderProductInput.value);
+        payload.productName = orderProductInput.options[orderProductInput.selectedIndex].text;
       }
+
+      fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then((response) => response.json())
+        .then((result) => {
+          if (!result.ok) {
+            if (errorMessage) errorMessage.hidden = false;
+            return;
+          }
+          localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, phone }));
+
+          if (orderMode === 'cart') {
+            orderMode = 'product';
+            setOrderMode('product');
+            clearCart();
+          }
+
+          form.reset();
+          if (successMessage) {
+            successMessage.hidden = false;
+            successMessage.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+          renderAccount();
+        });
+      return;
+    }
+
+    // Отправка отзыва на сервер: POST /api/reviews (перенос из about.html,
+    // раньше форма только показывала сообщение об отправке)
+    if (form.querySelector('#review-rating')) {
+      fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.elements.name.value.trim(),
+          rating: Number(form.elements.rating.value),
+          text: form.elements.text.value.trim()
+        })
+      })
+        .then((response) => response.json())
+        .then((result) => {
+          if (!result.ok) {
+            if (errorMessage) errorMessage.hidden = false;
+            return;
+          }
+          form.reset();
+          if (successMessage) {
+            successMessage.hidden = false;
+            successMessage.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
+        });
+      return;
     }
 
     form.reset();
@@ -1824,8 +1630,6 @@ function rerenderDynamic() {
     orderProductInput.value = selected || String(PRODUCTS[0].id);
   }
   if (catalogGrid) {
-    renderCards(catalogGrid, PRODUCTS);
-    decorateGrid();
     applyCatalogView();
   }
   if (popularGrid) {
@@ -1835,12 +1639,8 @@ function rerenderDynamic() {
     renderCards(buildsGrid, PRODUCTS.filter((p) => p.category === 'build'));
   }
   if (similarGrid) {
-    const currentId = Number(new URLSearchParams(window.location.search).get('id'));
-    const current = getProduct(currentId);
-    const similar = PRODUCTS.filter((p) => p.category === current.category && p.id !== current.id);
-    const source = similar.length ? similar : PRODUCTS.filter((p) => p.badge === 'popular');
-    renderCards(similarGrid, source.slice(0, 3));
-    similarGrid.querySelectorAll('.product-card').forEach((card, index) => { if (source[index]) card.dataset.productId = source[index].id; });
+    renderSimilarGrid();
+    const current = getProduct(new URLSearchParams(window.location.search).get('id'));
     const similarTitle = document.querySelector('#similar-section .section__title');
     if (similarTitle) similarTitle.textContent = t(current.category === 'build' ? 'similar.titleBuild' : 'similar.title');
   }
@@ -2032,7 +1832,39 @@ if (statValues.length && 'IntersectionObserver' in window
 // ===================== Запуск i18n =====================
 
 applyI18n();
-renderHeroPrice();
 
 syncFavoritesUi();
-if (catalogGrid) { renderRecent(null); observeRevealCards(); }
+
+// ===================== Товары с сервера (Express) =====================
+
+// Все блоки, которым нужны данные товаров, запускаются здесь —
+// после того как Express отдал список: GET /api/products.
+function afterProductsLoaded() {
+  fillOrderSelect();
+  renderPopularGrid();
+  renderBuildsGrid();
+  renderSimilarGrid();
+  renderHeroPrice();
+  applyCatalogView();
+  if (catalogGrid) { renderRecent(null); observeRevealCards(); }
+  if (productPage) {
+    renderProductPageFromServer(new URLSearchParams(window.location.search).get('id'));
+  }
+  // Go-модуль корзины (wasm/cart.wasm) не меняется: просто передаём ему
+  // актуальные цены с сервера и перерисовываем корзину.
+  if (window.goCart) {
+    const prices = {};
+    PRODUCTS.forEach((product) => { prices[product.id] = product.price; });
+    window.goCart.setPrices(prices);
+    renderCart();
+  }
+  renderAccount();
+  syncFavoritesUi();
+}
+
+fetch('/api/products')
+  .then((response) => response.json())
+  .then((list) => {
+    PRODUCTS = list;
+    afterProductsLoaded();
+  });
