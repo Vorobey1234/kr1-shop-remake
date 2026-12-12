@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=remake-20">
-<script src="js/main.js?v=remake-21" defer></script>
+<link rel="stylesheet" href="css/style.css?v=remake-20"> <link rel="stylesheet" href="css/features.css?v=1">
+<script src="js/main.js?v=remake-21" defer></script> <script src="js/features.js?v=1" defer></script>
 </head>
 <body data-cta="short">
 
@@ -37,7 +37,7 @@
     <nav class="site-nav" aria-label="Основная навигация">
       <ul class="site-nav__list">
         <li><a class="site-nav__link" href="index.html">Главная</a></li>
-        <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+        <li><a class="site-nav__link" href="catalog.html">Каталог</a></li> <li><a class="site-nav__link" href="configurator.html" data-nav-configurator>Конфигуратор</a></li>
         <li><a class="site-nav__link" href="about.html">О нас</a></li>
         <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         <li><a class="site-nav__link" href="account.html">Кабинет</a></li>
@@ -119,6 +119,19 @@
   </div>
 </section>
 
+<section class="section" id="installment" hidden>
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <p class="section__eyebrow" data-loan-eyebrow>Рассрочка</p>
+        <h2 class="section__title" data-loan-title>Калькулятор рассрочки</h2>
+      </div>
+      <p class="section__note" data-loan-note>До 6 месяцев — без переплаты. Дольше — 14,9% годовых.</p>
+    </div>
+    <div class="installment-card" data-loan-body></div>
+  </div>
+</section>
+
 <section class="section section--alt" id="similar-section">
   <div class="container">
     <div class="section__head">
@@ -164,7 +177,7 @@
         <h2 class="site-footer__title">Разделы</h2>
         <ul class="site-footer__list">
           <li><a class="site-footer__link" href="index.html">Главная</a></li>
-          <li><a class="site-footer__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-footer__link" href="catalog.html">Каталог</a></li> <li><a class="site-footer__link" href="configurator.html" data-nav-configurator>Конфигуратор</a></li>
           <li><a class="site-footer__link" href="about.html">О нас</a></li>
           <li><a class="site-footer__link" href="account.html">Кабинет</a></li>
         </ul>
